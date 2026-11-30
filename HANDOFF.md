@@ -726,8 +726,10 @@ so they run as real Node modules instead of being bundled. Keep them there.
 direct Neon URL. The job fails if the URL contains `-pooler`, and it fails if
 the dump is under 1 KB. Each dump is kept as a 90-day artifact. The workflow
 only reads the database, so keep it that way: never add a migrate, push or
-restore step. README → "Database backup" explains how to find, inspect and
-restore a dump.
+restore step. A separate `keepalive` job (`permissions: actions: write`) calls
+`PUT repos/{repo}/actions/workflows/db-backup.yml/enable` on every run, because
+GitHub disables scheduled workflows after 60 days without a commit. README →
+"Database backup" explains how to find, inspect and restore a dump.
 
 ---
 

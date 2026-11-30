@@ -326,6 +326,10 @@ Neon URL, whose host has no `-pooler`. pg_dump cannot run through PgBouncer.
   under Artifacts for `shapnik-db-YYYY-MM-DD`. Each one is kept for 90 days.
   The date is the Dhaka date.
 - **Running one by hand:** go to Actions → Database backup → Run workflow.
+- **Staying switched on:** GitHub turns off scheduled workflows after 60 days
+  without a commit, so a small `keepalive` job switches this one back on every
+  night. If it ever shows as disabled anyway, press **Enable workflow** on that
+  page (or run `gh workflow enable db-backup.yml`).
 - **Inspecting a file:** unzip the artifact, then run
   `pg_restore --list shapnik-YYYY-MM-DD.dump`.
 - **Restoring:** create a fresh Neon branch, copy its direct URL, then run:

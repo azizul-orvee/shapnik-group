@@ -16,6 +16,20 @@ env:
   APP: shapnik
 
 jobs:
+  # GitHub switches off scheduled workflows after 60 days without a commit.
+  # Re-enabling this workflow through the API on every run keeps it from expiring.
+  # Separate job so it still runs when the backup itself fails.
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the schedule switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/db-backup.yml/enable"
+
   backup:
     runs-on: ubuntu-latest
     timeout-minutes: 15
